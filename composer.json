@@ -1,0 +1,23 @@
+{
+    "name": "amphitryon/api",
+    "description": "API REST pour la gestion du restaurant L'Amphitryon",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "firebase/php-jwt": "^6.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "api/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Stesio",
+            "email": "contact@stesio.fr"
+        }
+    ],
+    "scripts": {
+        "start": "php -S localhost:8000 -t public"
+    }
+}

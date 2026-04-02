@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Rediriger vers HTTPS (optionnel)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Si le fichier ou dossier existe, le servir directement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rediriger les requêtes /api vers le point d'entrée de l'API
+RewriteRule ^api/(.*)$ public/api/index.php [QSA,L]
+
+# Rediriger vers index.html pour les autres requêtes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/index.html [QSA,L]

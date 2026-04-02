@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amphitryon - Documentation API</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">L'Amphitryon</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#endpoints">API</a></li>
+                <li><a href="#auth">Authentification</a></li>
+                <li><a href="#models">Modèles</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1>L'Amphitryon</h1>
+            <p class="tagline">API de Gestion de Restaurant</p>
+            <p class="version">Version 1.0.0</p>
+            <a href="#endpoints" class="btn-primary">Explorer l'API</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <h2>À propos</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">👨‍🍳</div>
+                    <h3>Cuisine Traditionnelle</h3>
+                    <p>Une cuisine de qualité valorisant la richesse de notre terroir avec des producteurs locaux.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🍷</div>
+                    <h3>Cave d'Exception</h3>
+                    <p>De nombreuses références des différentes régions viticoles françaises.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">📱</div>
+                    <h3>Gestion Moderne</h3>
+                    <p>Application mobile pour la gestion de salle, prise de commandes et facturation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Section -->
+    <section id="auth" class="section auth">
+        <div class="container">
+            <h2>Authentification</h2>
+            <div class="auth-content">
+                <div class="auth-info">
+                    <h3>🔐 JWT Token</h3>
+                    <p>L'API utilise l'authentification par token JWT (JSON Web Token). Chaque requête doit inclure le token dans le header Authorization.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">Header de requête</div>
+                        <pre>Authorization: Bearer &lt;votre_token&gt;</pre>
+                    </div>
+                </div>
+                
+                <div class="auth-endpoints">
+                    <h3>Points d'entrée</h3>
+                    
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method post">POST</span>
+                            <span class="path">/api/auth/login</span>
+                        </div>
+                        <p>Connexion d'un utilisateur</p>
+                        <div class="code-block">
+                            <div class="code-header">Corps de la requête</div>
+                            <pre>{
+    "login": "serveur1",
+    "password": "motdepasse123"
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method post">POST</span>
+                            <span class="path">/api/auth/register</span>
+                        </div>
+                        <p>Inscription (réservé admin)</p>
+                        <div class="code-block">
+                            <div class="code-header">Corps de la requête</div>
+                            <pre>{
+    "login": "nouveau_serveur",
+    "password": "motdepasse",
+    "nom": "Dupont",
+    "prenom": "Jean",
+    "role": "serveur"
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <span class="method get">GET</span>
+                            <span class="path">/api/auth/profile</span>
+                        </div>
+                        <p>Récupère le profil de l'utilisateur connecté</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roles-section">
+                <h3>Rôles disponibles</h3>
+                <div class="roles-grid">
+                    <div class="role-card">
+                        <span class="role-badge serveur">serveur</span>
+                        <p>Gestion des commandes et tables affectées</p>
+                    </div>
+                    <div class="role-card">
+                        <span class="role-badge chef-cuisinier">chef_cuisinier</span>
+                        <p>Gestion des plats et propositions</p>
+                    </div>
+                    <div class="role-card">
+                        <span class="role-badge chef-salle">chef_salle</span>
+                        <p>Gestion des tables et affectations</p>
+                    </div>
+                    <div class="role-card">
+                        <span class="role-badge admin">admin</span>
+                        <p>Accès complet à toutes les fonctionnalités</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Endpoints Section -->
+    <section id="endpoints" class="section endpoints">
+        <div class="container">
+            <h2>Points d'API</h2>
+            
+            <!-- Tables -->
+            <div class="endpoint-group">
+                <h3>🪑 Tables</h3>
+                <p class="group-desc">Gestion des tables du restaurant (Chef de salle)</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/tables</span>
+                        <span class="desc">Liste toutes les tables</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/tables/{id}</span>
+                        <span class="desc">Affiche une table</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/tables</span>
+                        <span class="desc">Crée une table</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/tables/{id}</span>
+                        <span class="desc">Modifie une table</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/tables/{id}</span>
+                        <span class="desc">Supprime une table</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plats -->
+            <div class="endpoint-group">
+                <h3>🍲 Plats</h3>
+                <p class="group-desc">Gestion des plats du menu (Chef cuisinier)</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/plats</span>
+                        <span class="desc">Liste tous les plats</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/plats?categorie=entree</span>
+                        <span class="desc">Filtre par catégorie</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/plats/{id}</span>
+                        <span class="desc">Affiche un plat</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/plats</span>
+                        <span class="desc">Crée un plat</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/plats/{id}</span>
+                        <span class="desc">Modifie un plat</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/plats/{id}</span>
+                        <span class="desc">Supprime un plat</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Propositions -->
+            <div class="endpoint-group">
+                <h3>📋 Propositions de plats</h3>
+                <p class="group-desc">Plats proposés pour un service donné</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/propositions</span>
+                        <span class="desc">Liste les propositions du jour</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/propositions?idService=1&date=2026-01-09</span>
+                        <span class="desc">Filtre par service et date</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/propositions/disponibilites</span>
+                        <span class="desc">Quantités disponibles/vendues</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/propositions</span>
+                        <span class="desc">Propose un plat</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/propositions/{id}</span>
+                        <span class="desc">Modifie une proposition</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/propositions/{id}</span>
+                        <span class="desc">Retire une proposition</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div class="endpoint-group">
+                <h3>🕐 Services</h3>
+                <p class="group-desc">Services du restaurant (Midi, Soir)</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/services</span>
+                        <span class="desc">Liste tous les services</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/services/{id}</span>
+                        <span class="desc">Affiche un service</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/services/{id}/plats</span>
+                        <span class="desc">Plats du service</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Affectations -->
+            <div class="endpoint-group">
+                <h3>👥 Affectations</h3>
+                <p class="group-desc">Affectation des tables aux serveurs</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/affectations</span>
+                        <span class="desc">Liste les affectations</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/affectations/service/{idService}</span>
+                        <span class="desc">Affectations par service</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/affectations</span>
+                        <span class="desc">Crée une affectation</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/affectations/{id}</span>
+                        <span class="desc">Modifie une affectation</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/affectations/{id}</span>
+                        <span class="desc">Supprime une affectation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commandes -->
+            <div class="endpoint-group">
+                <h3>🧾 Commandes</h3>
+                <p class="group-desc">Gestion des commandes (Serveurs)</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/commandes</span>
+                        <span class="desc">Liste les commandes</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/commandes/{id}</span>
+                        <span class="desc">Détail d'une commande</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/commandes</span>
+                        <span class="desc">Crée une commande</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/commandes/{id}</span>
+                        <span class="desc">Modifie une commande</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/commandes/{id}</span>
+                        <span class="desc">Supprime une commande</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/commandes/{id}/reglement</span>
+                        <span class="desc">Règle une commande</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lignes de commande -->
+            <div class="endpoint-group">
+                <h3>📝 Lignes de commande</h3>
+                <p class="group-desc">Plats dans une commande</p>
+                
+                <div class="endpoints-list">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/api/commandes/{id}/lignes</span>
+                        <span class="desc">Liste les lignes</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/api/commandes/{id}/lignes</span>
+                        <span class="desc">Ajoute un plat</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/commandes/{id}/lignes/{idLigne}</span>
+                        <span class="desc">Modifie une ligne</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="path">/api/commandes/{id}/lignes/{idLigne}/etat</span>
+                        <span class="desc">Change l'état du plat</span>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="path">/api/commandes/{id}/lignes/{idLigne}</span>
+                        <span class="desc">Retire un plat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section id="models" class="section models">
+        <div class="container">
+            <h2>Modèles de données</h2>
+            
+            <div class="models-grid">
+                <div class="model-card">
+                    <h3>Table</h3>
+                    <div class="code-block">
+                        <pre>{
+    "numTable": 1,
+    "nbPlaces": 4
+}</pre>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3>Plat</h3>
+                    <div class="code-block">
+                        <pre>{
+    "idPlat": 1,
+    "nomPlat": "Foie gras maison",
+    "descriptif": "Foie gras mi-cuit...",
+    "categorie": "entree"
+}</pre>
+                    </div>
+                    <p class="note">Catégories: entree, plat_principal, dessert</p>
+                </div>
+
+                <div class="model-card">
+                    <h3>ProposerPlat</h3>
+                    <div class="code-block">
+                        <pre>{
+    "idProposition": 1,
+    "idPlat": 1,
+    "idService": 1,
+    "dateProposition": "2026-01-09",
+    "prixVente": 18.50,
+    "quantiteProposee": 20
+}</pre>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3>Commande</h3>
+                    <div class="code-block">
+                        <pre>{
+    "idCommande": 1,
+    "numTable": 5,
+    "idServeur": 3,
+    "heureCommande": "2026-01-09 12:30:00",
+    "etatCommande": "en_cours"
+}</pre>
+                    </div>
+                    <p class="note">États: en_cours, terminee, reglee</p>
+                </div>
+
+                <div class="model-card">
+                    <h3>LigneCommande</h3>
+                    <div class="code-block">
+                        <pre>{
+    "idLigne": 1,
+    "idCommande": 1,
+    "idProposition": 5,
+    "quantite": 2,
+    "commentaire": "1 saignant, 1 à point",
+    "etatPlat": "commande"
+}</pre>
+                    </div>
+                    <p class="note">États: commande, servi, desservi</p>
+                </div>
+
+                <div class="model-card">
+                    <h3>Affectation</h3>
+                    <div class="code-block">
+                        <pre>{
+    "idAffectation": 1,
+    "numTable": 3,
+    "idServeur": 2,
+    "idService": 1,
+    "dateAffectation": "2026-01-09"
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍽️</span>
+                    <span>L'Amphitryon</span>
+                </div>
+                <p>API développée par <strong>Stesio</strong> - Bordeaux</p>
+                <p class="copyright">© 2025-2026 - BTS SIO - AP 4.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
